@@ -1,0 +1,114 @@
+{
+  "id": "009",
+  "slug": "tab-stack-ios",
+  "version": "1.0.0",
+  "title": "Tab Stack",
+  "kind": "sheet",
+  "desc": "A stack of tabs at the bottom that spring open into full cards when you tap or drag. Any header, any content.",
+  "long": "Tabs sit in a neat stack at the bottom of the screen. Tap or drag one up and it grows into a full card while the others dissolve; the last tab stays as a small bar. Drag the card down, tap outside it or tap the X to put it back. Every tab is yours to design: give it any header, any content and, if you like, a small view on the right such as a status or a badge. Add a backdrop behind the stack and an optional main action above it, so it fits a smart home, a wallet or a ride request. It works in light and dark, and with Reduce Motion on it eases and fades instead of bouncing. The cards only move and resize their window, so it stays light on the phone.",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/ios/tab-stack-ios",
+  "artifact": "tab-stack-ios",
+  "params": [
+    [
+      "tabs",
+      "The tabs to stack, first at the top. The last one stays as a small bar while another is open."
+    ],
+    [
+      "background",
+      "Any view that fills the screen behind the stack."
+    ],
+    [
+      "top",
+      "Optional main action in a 60 pt slot above the stack. It never fades."
+    ],
+    [
+      "TabStackItem(tint:header:accessory:content:)",
+      "A tab you design: any header view, an optional accessory view on the right while it is closed, and any content view for the open card."
+    ],
+    [
+      "TabStackItem(_:icon:detail:tint:content:)",
+      "A shortcut for the common case: a title, an optional SF Symbol and an optional short status."
+    ],
+    [
+      "Color.stackTint(r, g, b)",
+      "A card colour. The values you give are used in dark mode, and a soft matching colour is used in light mode."
+    ],
+    [
+      "Color.stackWash(r, g, b)",
+      "For big backgrounds: as given in dark mode, a pale wash of the same hue in light mode."
+    ],
+    [
+      "Reduce Motion",
+      "On: the springs become a 0.2 second ease, the content only fades in, and a drag stops at its ends."
+    ]
+  ],
+  "steps": [
+    [
+      "1. Add the package in Xcode (File, Add Package Dependencies) or in Package.swift",
+      ".package(url: \"https://github.com/ismnoiet/tab-stack-ios\", from: \"1.0.0\")"
+    ],
+    [
+      "2. Add the TabStack product to your target, then import it",
+      "import TabStack"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Requires",
+      "iOS 17, macOS 14, visionOS 1"
+    ],
+    [
+      "Toolchain",
+      "Swift 5.9, Xcode 15"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/ContentView.swift"
+    },
+    {
+      "tab": "Any tab",
+      "file": "examples/CustomTabs.swift"
+    },
+    {
+      "tab": "Colours",
+      "file": "examples/Colours.swift"
+    }
+  ],
+  "tags": {
+    "gesture": [
+      "Tap",
+      "Drag"
+    ],
+    "pattern": [
+      "Navigation"
+    ],
+    "effect": [
+      "Expand",
+      "Morph",
+      "Spring physics"
+    ],
+    "element": [
+      "Tab",
+      "Card"
+    ]
+  },
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "Tabs seen in Focus Travel iOS app",
+      "url": "https://apps.apple.com/us/app/focus-travel/id6755035635"
+    }
+  ],
+  "video": "https://media.repgem.com/tab-stack-ios/demo.mp4",
+  "poster": "https://media.repgem.com/tab-stack-ios/poster.jpg"
+}
