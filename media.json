@@ -30,5 +30,9 @@
   "trip-splash-ios": [
     "demo.mp4",
     "poster.jpg"
+  ],
+  "zoom-slider-android": [
+    "demo.mp4",
+    "poster.jpg"
   ]
 }
