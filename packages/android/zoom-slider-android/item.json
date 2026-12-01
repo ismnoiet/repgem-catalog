@@ -1,0 +1,119 @@
+{
+  "id": "010",
+  "slug": "zoom-slider-android",
+  "title": "ZoomSlider",
+  "kind": "range",
+  "desc": "A Jetpack Compose slider for picking a number: press the pill and it opens into a bubble that magnifies the ticks.",
+  "long": "Pick a number from a long range without fiddly dragging. At rest it is a small pill on a ruler of ticks. Press it and it opens into a bubble that shows the full number, while the ticks under your finger spread apart so every step is easy to land on. Let go and it settles on the nearest tick. Use it for goals, volume, budgets, durations or any whole number. It draws on every Android version from 7.0 and does no work between touches.",
+  "tags": {
+    "gesture": [
+      "Drag"
+    ],
+    "pattern": [
+      "Selection"
+    ],
+    "effect": [
+      "Magnify",
+      "Spring physics"
+    ],
+    "element": [
+      "Slider"
+    ]
+  },
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/QuickStart.kt"
+    },
+    {
+      "tab": "Other units",
+      "file": "examples/OtherUnits.kt"
+    },
+    {
+      "tab": "Styles and callback",
+      "file": "examples/StylesAndCallback.kt"
+    }
+  ],
+  "fill": true,
+  "added": "2026-12-01T21:40:38.213Z",
+  "contains": [],
+  "steps": [
+    [
+      "settings.gradle.kts",
+      "dependencyResolutionManagement { repositories { maven(\"https://jitpack.io\") } }"
+    ],
+    [
+      "app/build.gradle.kts",
+      "dependencies { implementation(\"com.github.ismnoiet.zoom-slider-android:zoomslider:1.0.0\") }"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Min SDK",
+      "Android 7.0 (API 24)"
+    ],
+    [
+      "Compose",
+      "BOM 2024.02.00"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "version": "1.0.0",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/android/zoom-slider-android",
+  "artifact": "zoomslider",
+  "params": [
+    [
+      "value, onValueChange",
+      "The selected number and what to do when it changes. It changes on every step while you drag."
+    ],
+    [
+      "bounds",
+      "Smallest and largest value. Default 2000..16000."
+    ],
+    [
+      "step",
+      "Values snap to multiples of this, one tick per step. Default 250."
+    ],
+    [
+      "majorEvery",
+      "Every Nth tick is taller. Default 4."
+    ],
+    [
+      "unit",
+      "Small text next to the big number in the bubble. Default \"steps\", or \"\" for none."
+    ],
+    [
+      "style",
+      "Colors: ZoomSliderStyle.ink (default), .paper for dark surfaces, .accent(color), or your own."
+    ],
+    [
+      "timing",
+      "How fast it opens, closes and follows your finger: ZoomTiming(open, close, follow) in seconds."
+    ],
+    [
+      "haptics",
+      "A soft tap when the bubble opens and a tick on every step. Default true."
+    ],
+    [
+      "compactLabel, fullLabel",
+      "How the value is written in the pill and in the bubble. Defaults ZoomLabels.compact and ZoomLabels.grouped."
+    ],
+    [
+      "onEditingChanged",
+      "Called with true when a press starts and false when it ends. Handy to blur the rest of the screen."
+    ]
+  ],
+  "inspiration": [
+    {
+      "title": "@kshvbgde on X",
+      "url": "https://x.com/kshvbgde/status/2121127151902871946"
+    }
+  ]
+}
