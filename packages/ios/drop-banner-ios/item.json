@@ -1,0 +1,117 @@
+{
+  "id": "011",
+  "slug": "drop-banner-ios",
+  "title": "Drop Banner",
+  "kind": "sheet",
+  "desc": "A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card.",
+  "long": "A banner that slides down from the top of the screen for a message, a status or a quick choice. Show it full width so your screen moves down to make room, or as a floating card over the screen. The content is any SwiftUI view, and the banner takes any background you give it. Swipe up to close it: the banner follows your finger, and closing plays the opening in reverse. It also supports light and dark mode and Reduce Motion. Only offsets and opacity change per frame, so it stays cheap whatever you put inside.",
+  "tags": {
+    "gesture": [
+      "Swipe",
+      "Tap"
+    ],
+    "pattern": [
+      "Notifications",
+      "Dismiss"
+    ],
+    "effect": [
+      "Slide",
+      "Fade"
+    ],
+    "element": [
+      "Notification",
+      "Card"
+    ]
+  },
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/ContentView.swift"
+    },
+    {
+      "tab": "Any content",
+      "file": "examples/AnyContent.swift"
+    },
+    {
+      "tab": "Floating",
+      "file": "examples/Floating.swift"
+    }
+  ],
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "@jumeh on X",
+      "url": "https://x.com/jumeh/status/2128034998615671194"
+    }
+  ],
+  "added": "2026-12-04T17:57:15.103Z",
+  "steps": [
+    [
+      "1. Add the package in Xcode (File, Add Package Dependencies) or in Package.swift",
+      ".package(url: \"https://github.com/ismnoiet/drop-banner-ios\", from: \"1.0.0\")"
+    ],
+    [
+      "2. Add the DropBanner product to your target, then import it",
+      "import DropBanner"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Requires",
+      "iOS 17, macOS 14, visionOS 1"
+    ],
+    [
+      "Toolchain",
+      "Swift 5.9, Xcode 15"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "version": "1.0.0",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/ios/drop-banner-ios",
+  "artifact": "drop-banner-ios",
+  "params": [
+    [
+      "item",
+      "Binding to the banner to show. Set it to an item to show it, to nil to hide it, or to another item to swap."
+    ],
+    [
+      "placement",
+      ".pinned (full width, your screen slides down) or .floating (a rounded card over your screen)."
+    ],
+    [
+      "background",
+      "What the banner is painted with: a colour, a gradient or a material. Default is the system background."
+    ],
+    [
+      "colorScheme",
+      ".dark for a dark background or .light for a light one, so text and the status bar read well. nil follows your app."
+    ],
+    [
+      "autoDismiss",
+      "Seconds before the banner closes by itself. Default is nil, it stays until dismissed."
+    ],
+    [
+      "isDismissible",
+      "Shows the X and allows swiping up. Default true."
+    ],
+    [
+      "isRounded",
+      "Rounded corners. Turn it off for square edges. Default true."
+    ],
+    [
+      "haptic",
+      "The tap felt on arrival: none (default), light, success, warning or error."
+    ],
+    [
+      "adjustsStatusBar",
+      "On .dropBanner(item:). Keeps the status bar readable on a pinned banner. Default true."
+    ]
+  ]
+}
