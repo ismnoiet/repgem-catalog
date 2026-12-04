@@ -34,5 +34,9 @@
   "zoom-slider-android": [
     "demo.mp4",
     "poster.jpg"
+  ],
+  "drop-banner-ios": [
+    "demo.mp4",
+    "poster.jpg"
   ]
 }
