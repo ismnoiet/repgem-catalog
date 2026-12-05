@@ -1,0 +1,115 @@
+{
+  "id": "012",
+  "slug": "cosmic-orb-ios",
+  "title": "Cosmic Orb",
+  "kind": "loader",
+  "desc": "A living orb: a galaxy turning inside a glass sphere, drawn by a Metal shader, that reacts to a voice level and to product states.",
+  "long": "An orb for assistants, voice features and status screens. A galaxy of dust, clouds and stars turns inside a glass sphere. Give it a level from 0 to 1 and the light, the spin and the aurora follow your voice, and set a state (idle, listening, thinking, speaking, success, error) to tell the user what is going on. It ships with 36 ready-made looks in four families, takes your own colours, and shows a still orb when Reduce Motion is on. One Metal shader does the drawing and the rest is a few numbers per frame, so it stays cheap, and a compact mode makes it cheaper still.",
+  "tags": {
+    "gesture": [
+      "Tap"
+    ],
+    "pattern": [
+      "Assistant"
+    ],
+    "effect": [
+      "Shader",
+      "Parallax"
+    ],
+    "element": [
+      "Orb"
+    ]
+  },
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/ContentView.swift"
+    },
+    {
+      "tab": "Voice level",
+      "file": "examples/Voice.swift"
+    },
+    {
+      "tab": "Your colours",
+      "file": "examples/Themes.swift"
+    },
+    {
+      "tab": "Shader",
+      "file": "Sources/CosmicOrb/Shaders/CosmicOrb.metal"
+    }
+  ],
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "Orbloom by Ricky Bharti",
+      "url": "https://github.com/rickybharti/orbloom",
+      "note": "A WebGL orb for the web. Cosmic Orb is a SwiftUI and Metal rewrite with its own API."
+    }
+  ],
+  "added": "2026-12-05T09:57:01.000Z",
+  "steps": [
+    [
+      "1. Add the package in Xcode (File, Add Package Dependencies) or in Package.swift",
+      ".package(url: \"https://github.com/ismnoiet/cosmic-orb-ios\", from: \"1.0.0\")"
+    ],
+    [
+      "2. Add the CosmicOrb product to your target, then import it",
+      "import CosmicOrb"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Requires",
+      "iOS 17, macOS 14, visionOS 1"
+    ],
+    [
+      "Toolchain",
+      "Swift 5.9, Xcode 15"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "version": "1.0.0",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/ios/cosmic-orb-ios",
+  "artifact": "cosmic-orb-ios",
+  "params": [
+    [
+      "CosmicOrb(_:)",
+      "The look to draw. One of 36 presets such as .coreTeal01 or .nebulaViolet02. Default is .coreTeal01. Use CosmicOrb(theme:) for your own colours."
+    ],
+    [
+      "orbState(_:)",
+      "What the orb tells the user: .idle (default), .listening, .thinking, .speaking, .success or .error."
+    ],
+    [
+      "orbLevel(_:)",
+      "The audio level from 0 to 1. The light, the spin and the aurora follow it. Default 0."
+    ],
+    [
+      "orbSize(_:)",
+      "The diameter in points. Default 264."
+    ],
+    [
+      "orbAppearance(_:)",
+      "CosmicOrbAppearance: intensity (0.25 to 2), detail (0 to 1), glow (0 to 2) and glass (0 to 1)."
+    ],
+    [
+      "orbMotion(_:)",
+      "CosmicOrbMotion: speed and drift (0 to 2), and ambient, the slow up-and-down float. Default on."
+    ],
+    [
+      "orbAudioResponse(_:)",
+      "CosmicOrbAudioResponse: how much the level moves the brightness, the spin and the pulse (0 to 2 each)."
+    ],
+    [
+      "orbQuality(_:)",
+      ".full (default) draws the glass edge. .compact skips it, for small orbs or many at once."
+    ]
+  ]
+}
