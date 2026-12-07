@@ -42,5 +42,9 @@
   "cosmic-orb-ios": [
     "demo.mp4",
     "poster.jpg"
+  ],
+  "drop-banner-android": [
+    "demo.mp4",
+    "poster.jpg"
   ]
 }

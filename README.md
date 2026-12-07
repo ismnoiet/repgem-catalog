@@ -27,7 +27,7 @@ Drop-in libraries. Click a platform to open that version: what it does, how to i
 | Item | What it is | Open |
 |:--|:--|:--|
 | **Cosmic Orb** | A living orb: a galaxy turning inside a glass sphere, that reacts to a voice level and to product states. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/cosmic-orb-ios) |
-| **Drop Banner** | A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/drop-banner-ios) |
+| **Drop Banner** | A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/drop-banner-ios) [![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=000000&labelColor=3DDC84)](packages/android/drop-banner-android) |
 | **ZoomSlider** | A Jetpack Compose slider for picking a number: press the pill and it opens into a bubble that magnifies the ticks. | [![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=000000&labelColor=3DDC84)](packages/android/zoom-slider-android) |
 | **Tab Stack** | A stack of tabs at the bottom that spring open into full cards when you tap or drag. Any header, any content. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/tab-stack-ios) |
 | **Firework Flourish** | Fireworks for any SwiftUI view, continuous or one-shot, with built-in styles and palettes. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/firework-flourish-ios) |
@@ -45,7 +45,7 @@ Recipes with full source. Click a platform to open it.
 | **Edge-Swipe Navigation** | Drag from the screen edge to go back or forward, with a peeling screen. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](interactions/ios/predictive-nav) |
 <!-- items:end -->
 
-> **<!-- count -->10<!-- /count --> items** across <!-- versions -->12<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
+> **<!-- count -->10<!-- /count --> items** across <!-- versions -->13<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
 
 ## 💡 Why Repgem
 

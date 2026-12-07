@@ -1,0 +1,117 @@
+{
+  "id": "013",
+  "slug": "drop-banner-android",
+  "title": "Drop Banner",
+  "kind": "sheet",
+  "desc": "A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card.",
+  "long": "A banner that slides down from the top of the screen for a message, a status or a quick choice. Show it full width so your screen moves down to make room, or as a floating card over the screen. The content is any Jetpack Compose UI, and the banner takes any brush you give it as a background. Swipe up to close it: the banner follows your finger, and closing plays the opening in reverse. It also supports light and dark themes and the system's Remove animations setting. Only a translation, an alpha and a small scale change per frame, so it stays cheap whatever you put inside. It works on every Android version from 7.0.",
+  "tags": {
+    "gesture": [
+      "Swipe",
+      "Tap"
+    ],
+    "pattern": [
+      "Notifications",
+      "Dismiss"
+    ],
+    "effect": [
+      "Slide",
+      "Fade"
+    ],
+    "element": [
+      "Notification",
+      "Card"
+    ]
+  },
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/QuickStart.kt"
+    },
+    {
+      "tab": "Any content",
+      "file": "examples/AnyContent.kt"
+    },
+    {
+      "tab": "Floating",
+      "file": "examples/Floating.kt"
+    }
+  ],
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "@jumeh on X",
+      "url": "https://x.com/jumeh/status/2128034998615671194"
+    }
+  ],
+  "contains": [],
+  "steps": [
+    [
+      "settings.gradle.kts",
+      "dependencyResolutionManagement { repositories { maven(\"https://jitpack.io\") } }"
+    ],
+    [
+      "app/build.gradle.kts",
+      "dependencies { implementation(\"com.github.ismnoiet.drop-banner-android:dropbanner:1.0.0\") }"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Min SDK",
+      "Android 7.0 (API 24)"
+    ],
+    [
+      "Compose",
+      "BOM 2024.02.00"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "version": "1.0.0",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/android/drop-banner-android",
+  "artifact": "dropbanner",
+  "params": [
+    [
+      "state",
+      "From rememberDropBannerState(). Call show(item) to show a banner, show another to swap, dismiss() to hide it."
+    ],
+    [
+      "placement",
+      "Pinned (full width, your screen slides down) or Floating (a rounded card over your screen)."
+    ],
+    [
+      "background",
+      "What the banner is painted with: SolidColor(...) or a gradient Brush. Default is white, or charcoal in a dark theme."
+    ],
+    [
+      "contentColor",
+      "The colour of text and icons on the background, so they read well. Default is black, or white in a dark theme."
+    ],
+    [
+      "autoDismiss",
+      "Time before the banner closes by itself, such as 6.seconds. Default is null, it stays until dismissed."
+    ],
+    [
+      "isDismissible",
+      "Shows the X and allows swiping up. Default true."
+    ],
+    [
+      "isRounded",
+      "Rounded corners. Turn it off for square edges. Default true."
+    ],
+    [
+      "haptic",
+      "The tap felt on arrival: None (default), Light, Success, Warning or Error."
+    ],
+    [
+      "adjustsStatusBar, behindStatusBar",
+      "On DropBannerHost. Keep the status bar icons readable on a pinned banner and let it sit behind the status bar. Both default to true."
+    ]
+  ]
+}
