@@ -1,0 +1,120 @@
+{
+  "id": "013",
+  "slug": "firework-flourish-android",
+  "version": "1.0.0",
+  "title": "Firework Flourish",
+  "kind": "fireworks",
+  "desc": "Fireworks for any Jetpack Compose view, continuous or one-shot, with built-in styles and palettes.",
+  "long": "Fireworks for any view. Rockets rise, flash and burst into twinkling particles that fade out, over a card, a button, a calendar cell or a whole screen. Run it continuously while a view is on screen, or play it once when something happens: a goal, an achievement, a level up, a countdown reaching zero. Thirteen presets and nine palettes cover everything from a quiet sparkle to a full finale, and every knob is a parameter. It is drawn with one plain Compose Canvas, and nothing is stored between frames, so an idle layer costs nothing.",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/android/firework-flourish-android",
+  "artifact": "fireworkflourish",
+  "params": [
+    [
+      "style",
+      "A preset (card, subtle, milestone, grand, tap, romance, neonPop, embers, sparkle, pastelBloom, newYear, like, frost) or your own FireworkStyle."
+    ],
+    [
+      "active",
+      "Continuous layer only. False fades it out and pauses the frame clock, so it costs nothing."
+    ],
+    [
+      "trigger, duration",
+      "One-shot modifier. Change the trigger to play the fireworks once, for duration seconds."
+    ],
+    [
+      "reduceMotion",
+      "One-shot only. What plays when animations are off: Fade (a brief still frame, the default) or None."
+    ],
+    [
+      "interval, particles",
+      "Seconds between rockets and particles per burst."
+    ],
+    [
+      "maxRadius, gravity",
+      "Burst spread and downward drift, in dp. Negative gravity makes embers rise."
+    ],
+    [
+      "rocketTime, flashTime, burstLife",
+      "Rise time, glow time and how long the particles take to fade."
+    ],
+    [
+      "xRange, yRange",
+      "Where bursts happen, as a fraction of the width and height."
+    ],
+    [
+      "palettes",
+      "Pairs of colors a burst blends between. Nine ready-made palettes."
+    ],
+    [
+      "LocalFireworkLightBackground",
+      "Provide true on a light surface: normal blending and deeper colors."
+    ]
+  ],
+  "steps": [
+    [
+      "settings.gradle.kts",
+      "dependencyResolutionManagement { repositories { maven(\"https://jitpack.io\") } }"
+    ],
+    [
+      "app/build.gradle.kts",
+      "dependencies { implementation(\"com.github.ismnoiet.firework-flourish-android:fireworkflourish:1.0.0\") }"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Min SDK",
+      "Android 7.0 (API 24)"
+    ],
+    [
+      "Compose",
+      "BOM 2024.02.00"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/QuickStart.kt"
+    },
+    {
+      "tab": "One-shot",
+      "file": "examples/OneShot.kt"
+    },
+    {
+      "tab": "Styles",
+      "file": "examples/Styles.kt"
+    }
+  ],
+  "tags": {
+    "gesture": [
+      "Tap"
+    ],
+    "pattern": [
+      "Celebrate",
+      "Reward"
+    ],
+    "effect": [
+      "Particles",
+      "Fireworks"
+    ],
+    "element": [
+      "Card",
+      "Button",
+      "Badge"
+    ]
+  },
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "iOS 27 Contacts birthday fireworks",
+      "url": "https://www.youtube.com/shorts/L9Md2bUbR80"
+    }
+  ]
+}
