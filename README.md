@@ -10,7 +10,7 @@
 
 A catalog of polished mobile interactions and drop-in packages, ready to use now, with full source.
 
-[![items](https://img.shields.io/badge/items-10-0B6B4F?style=flat-square)](#-packages)
+[![items](https://img.shields.io/badge/items-11-0B6B4F?style=flat-square)](#-packages)
 [![platforms](https://img.shields.io/badge/iOS%20%C2%B7%20Android%20%C2%B7%20macOS-lightgrey?style=flat-square)](#-packages)
 [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![feedback welcome](https://img.shields.io/badge/feedback-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
@@ -26,6 +26,7 @@ Drop-in libraries. Click a platform to open that version: what it does, how to i
 
 | Item | What it is | Open |
 |:--|:--|:--|
+| **Pixel Glow** | A soft sweeping light over a dot grid for any SwiftUI shape, with a seamless hand-off to the result. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/pixel-glow-ios) |
 | **Firework Flourish** | Fireworks for any SwiftUI view, continuous or one-shot, with built-in styles and palettes. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/firework-flourish-ios) [![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=000000&labelColor=3DDC84)](packages/android/firework-flourish-android) |
 | **Cosmic Orb** | A living orb: a galaxy turning inside a glass sphere, that reacts to a voice level and to product states. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/cosmic-orb-ios) |
 | **Drop Banner** | A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/drop-banner-ios) |
@@ -45,7 +46,7 @@ Recipes with full source. Click a platform to open it.
 | **Edge-Swipe Navigation** | Drag from the screen edge to go back or forward, with a peeling screen. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](interactions/ios/predictive-nav) |
 <!-- items:end -->
 
-> **<!-- count -->10<!-- /count --> items** across <!-- versions -->13<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
+> **<!-- count -->11<!-- /count --> items** across <!-- versions -->14<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
 
 ## 💡 Why Repgem
 
