@@ -1,0 +1,103 @@
+{
+  "id": "014",
+  "slug": "pixel-glow-ios",
+  "version": "1.0.0",
+  "title": "Pixel Glow",
+  "kind": "loader",
+  "desc": "A soft sweeping light over a dot grid for any SwiftUI shape, with a seamless hand-off to the result.",
+  "long": "A soft light that sweeps across a card, a button, a circle or your own shape, over a fine dot grid. Use it while something is loading or an assistant is thinking, then let the result appear through it: the new content develops along the glow's own diagonal and the light is used up behind it, so there is never an empty frame or a hard cut. Three drop-in modifiers cover the background glow, the loading state and the reveal. It is one small Metal shader, so it needs no images and an idle view costs nothing.",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/ios/pixel-glow-ios",
+  "artifact": "pixel-glow-ios",
+  "params": [
+    [
+      "shape",
+      "The outline to fill: .tile, .roundedRect(corner:), .circle, .capsule, .squircle or .custom(AnyShape(...))."
+    ],
+    [
+      "speed",
+      "Playback speed. 1 is one loop in about 5 seconds."
+    ],
+    [
+      "dotAmount",
+      "0 is smooth light, 1 is the full dot grid."
+    ],
+    [
+      "frozenTime",
+      "PixelGlow view only. Shows one still moment of the loop, in seconds. Use it for Reduce Motion."
+    ],
+    [
+      "pixelGlowLoading(_:shape:dotAmount:)",
+      "Sweeps the glow over a view while true. When it turns false the glow hands off to the content along the reveal's front."
+    ],
+    [
+      "pixelGlowReveal(_:maxBlur:)",
+      "Develops content when true: a coarse dot grid that sharpens into the real pixels. maxBlur sets how coarse it starts."
+    ]
+  ],
+  "steps": [
+    [
+      "1. Add the package in Xcode (File, Add Package Dependencies) or in Package.swift",
+      ".package(url: \"https://github.com/ismnoiet/pixel-glow-ios\", from: \"1.0.0\")"
+    ],
+    [
+      "2. Add the PixelGlow product to your target, then import it",
+      "import PixelGlow"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Requires",
+      "iOS 17"
+    ],
+    [
+      "Toolchain",
+      "Swift 5.9, Xcode 15"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/ContentView.swift"
+    },
+    {
+      "tab": "Loading and reveal",
+      "file": "examples/LoadingReveal.swift"
+    },
+    {
+      "tab": "Shapes",
+      "file": "examples/Shapes.swift"
+    }
+  ],
+  "tags": {
+    "gesture": [
+      "Tap"
+    ],
+    "pattern": [
+      "Assistant"
+    ],
+    "effect": [
+      "Shader",
+      "Fade"
+    ],
+    "element": [
+      "Card",
+      "Button",
+      "Message"
+    ]
+  },
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "@GeminiApp neon",
+      "url": "https://x.com/GeminiApp"
+    }
+  ]
+}
