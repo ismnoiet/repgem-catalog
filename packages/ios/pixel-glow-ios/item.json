@@ -1,11 +1,11 @@
 {
   "id": "014",
   "slug": "pixel-glow-ios",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Pixel Glow",
   "kind": "loader",
   "desc": "A soft sweeping light over a dot grid for any SwiftUI shape, with a seamless hand-off to the result.",
-  "long": "A soft light that sweeps across a card, a button, a circle or your own shape, over a fine dot grid. Use it while something is loading or an assistant is thinking, then let the result appear through it: the new content develops along the glow's own diagonal and the light is used up behind it, so there is never an empty frame or a hard cut. Three drop-in modifiers cover the background glow, the loading state and the reveal. It is one small Metal shader, so it needs no images and an idle view costs nothing.",
+  "long": "A soft light that sweeps across a card, a button, a circle or your own shape, over a fine dot grid. Use it while something is loading or an assistant is thinking, then let the result appear through it: the new content develops along the glow's own diagonal and the light is used up behind it, so there is never an empty frame or a hard cut. Three drop-in modifiers cover the background glow, the loading state and the reveal. It follows light and dark mode, takes your own colour, holds still for Reduce Motion and Low Power Mode, and stays out of the way of VoiceOver. It is one small Metal shader, so it needs no images and an idle view costs nothing.",
   "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/ios/pixel-glow-ios",
   "artifact": "pixel-glow-ios",
   "params": [
@@ -22,12 +22,20 @@
       "0 is smooth light, 1 is the full dot grid."
     ],
     [
-      "frozenTime",
-      "PixelGlow view only. Shows one still moment of the loop, in seconds. Use it for Reduce Motion."
+      "colors",
+      "The glow colour on dark and on light surfaces: PixelGlowColors(dark:light:) or .tint(color). The default is white on dark and a light neutral sheen with blue, green and red edges on light."
     ],
     [
-      "pixelGlowLoading(_:shape:dotAmount:)",
-      "Sweeps the glow over a view while true. When it turns false the glow hands off to the content along the reveal's front."
+      "playback",
+      ".automatic (the default) holds a calm still frame when Reduce Motion or Low Power Mode is on. .always and .still force it either way."
+    ],
+    [
+      "frozenTime",
+      "PixelGlow view only. Shows one still moment of the loop, in seconds."
+    ],
+    [
+      "pixelGlowLoading(_:shape:dotAmount:colors:playback:loadingLabel:)",
+      "Sweeps the glow over a view while true. When it turns false the glow hands off to the content along the reveal's front. The glow is hidden from VoiceOver, and the view reads loadingLabel (default \"Loading\") while it is active."
     ],
     [
       "pixelGlowReveal(_:maxBlur:)",
@@ -37,7 +45,7 @@
   "steps": [
     [
       "1. Add the package in Xcode (File, Add Package Dependencies) or in Package.swift",
-      ".package(url: \"https://github.com/ismnoiet/pixel-glow-ios\", from: \"1.0.0\")"
+      ".package(url: \"https://github.com/ismnoiet/pixel-glow-ios\", from: \"1.1.0\")"
     ],
     [
       "2. Add the PixelGlow product to your target, then import it",
@@ -47,7 +55,7 @@
   "meta": [
     [
       "Version",
-      "1.0.0"
+      "1.1.0"
     ],
     [
       "Requires",

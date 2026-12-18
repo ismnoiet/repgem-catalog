@@ -6,7 +6,7 @@
 
 A soft light that sweeps across any SwiftUI shape over a fine dot grid. Use it for loading and "thinking" states, then let the result develop through it.
 
-[![version](https://img.shields.io/badge/version-1.0.0-blue.svg)](#)
+[![version](https://img.shields.io/badge/version-1.1.0-blue.svg)](#)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![platform](https://img.shields.io/badge/platform-iOS%2017%2B-lightgrey.svg)](#installation)
 
@@ -19,6 +19,9 @@ A soft light that sweeps across any SwiftUI shape over a fine dot grid. Use it f
 - 🧩 **Three drop-in modifiers**: `pixelGlowBackground`, `pixelGlowLoading` and `pixelGlowReveal`
 - 🪄 **A seamless hand-off**: the result develops along the glow's own diagonal and the light is used up behind it, so there is no empty frame and no hard cut
 - 🎛️ **Speed, dot amount and a frozen moment** as parameters
+- ☀️ **Light and dark**: follows the system theme, and the glow becomes a soft neutral sheen with blue, green and red edges on light surfaces
+- 🎨 **Your colour**: one `colors` parameter matches the glow to your accent
+- ♿ **Calm when asked**: holds a still frame for Reduce Motion and Low Power Mode, and stays out of VoiceOver
 
 * * *
 
@@ -28,7 +31,7 @@ A soft light that sweeps across any SwiftUI shape over a fine dot grid. Use it f
 `https://github.com/ismnoiet/pixel-glow-ios`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/ismnoiet/pixel-glow-ios", from: "1.0.0")
+.package(url: "https://github.com/ismnoiet/pixel-glow-ios", from: "1.1.0")
 ```
 
 then add the `PixelGlow` product to your target and `import PixelGlow`.
@@ -78,6 +81,9 @@ card.pixelGlowLoading(isGenerating, shape: .roundedRect(corner: 0.19))
 | `shape` | `PixelGlowShape` | `.tile` | The outline to fill, see Shapes below |
 | `speed` | `Double` | `1` | Playback speed. 1 is one loop in about 5 seconds |
 | `dotAmount` | `Double` | `1` | 0 is smooth light, 1 is the full dot grid |
+| `colors` | `PixelGlowColors` | `.default` | Glow colour on dark and on light surfaces: `.init(dark: .cyan, light: .indigo)` or `.tint(.purple)`. The default is white on dark and a light neutral sheen on light |
+| `playback` | `PixelGlowPlayback` | `.automatic` | `.automatic` holds a calm still frame when Reduce Motion or Low Power Mode is on; `.always` and `.still` force it either way |
+| `loadingLabel` | `LocalizedStringKey` | `"Loading"` | `pixelGlowLoading` only. What VoiceOver reads as the view's value while it is loading |
 | `frozenTime` | `Double?` | `nil` | `PixelGlow` view only. Shows one still moment of the loop, in seconds |
 
 The shape fills the frame you give it. The soft edge of the glow spills a little past it.
@@ -140,13 +146,8 @@ struct GeneratedImage: View {
 
 ## Accessibility
 
-The glow keeps moving while it is on screen and does not read Reduce Motion by itself. To show a still glow instead, pass a `frozenTime`:
-
-```swift
-@Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-PixelGlow(shape: .circle, frozenTime: reduceMotion ? 1.2 : nil)
-```
+- **Reduce Motion and Low Power Mode:** with either on, the glow does not sweep. It shows one calm still frame of the dot grid, `pixelGlowLoading` fades it out, and `pixelGlowReveal` shows the result straight away. Pass `playback: .always` to keep it moving, or `.still` to always hold still.
+- **VoiceOver:** the glow is decorative and hidden from VoiceOver. While `pixelGlowLoading` is active, the view reads `loadingLabel` (default "Loading") as its value, for example "Profile photo, Loading".
 
 * * *
 
@@ -160,6 +161,8 @@ Open `Package.swift` in Xcode, choose the `PixelGlowDemo` scheme and use the pre
 | Rewrite text | A card shimmers while its text changes |
 | Generate image | The glow runs, then the new image develops through it |
 | Playground | Shape, size, dots, speed and time controls, with code you can copy |
+
+`PixelGlowExamplesLight()` opens the same demo in light mode.
 
 Source: [`Sources/PixelGlowDemo/Examples.swift`](./Sources/PixelGlowDemo/Examples.swift)
 

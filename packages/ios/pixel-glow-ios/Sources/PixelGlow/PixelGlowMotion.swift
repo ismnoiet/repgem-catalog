@@ -12,6 +12,8 @@ import Foundation
 public enum PixelGlowMotion {
     /// Length of one loop, in seconds.
     public static let period = 4.98
+    /// The moment shown when the glow holds still (Reduce Motion, Low Power Mode).
+    public static let stillTime = 1.9
     private static let firstPeak = 0.55
     private static let halfWindow = 1.35
 

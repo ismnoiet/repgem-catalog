@@ -18,8 +18,8 @@ constant float  kLensRange = 0.2631;
 // (corner radius now comes from the shape)
 constant float  kCornerRef = 0.2352;   // corner radius, half-side units
 constant float  kSoft      = 0.0374;   // outer edge softness
-constant float3 kBase      = float3(0.0970, 0.0960, 0.0990);   // resting grey, a little lighter than black
-constant float3 kPeak      = float3(0.6190, 0.6150, 0.6190);   // brightest light
+constant float3 kBase      = float3(0.0390, 0.0390, 0.0410);   // resting dark, almost black
+constant float3 kPeak      = float3(0.6600, 0.6550, 0.6600);   // brightest light
 constant float  kTone      = 1.22;     // tone curve: keeps the mid greys calm
 
 static float pgCatmull(float p0, float p1, float p2, float p3, float t) {
@@ -28,12 +28,12 @@ static float pgCatmull(float p0, float p1, float p2, float p3, float t) {
                   + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t);
 }
 
-// The RGB dot lattice, in points. Round green dots alternate with magenta dots (a red and a blue
-// dot almost on top of each other) along diagonal lines.
-constant float2 kLatticeU = float2( 0.10591, 0.23000);   // cycles per point
-constant float2 kLatticeV = float2( 0.25533, 0.07934);
-constant float2 kCycleX   = float2(-1.57669, 4.57050);   // points per cycle (the inverse)
-constant float2 kCycleY   = float2( 5.07387, -2.10469);
+// The RGB dot lattice, in points. Every cell holds a green dot with a red dot above it and a blue dot
+// below it, spaced evenly in two directions.
+constant float2 kLatticeU = float2( 0.23900,  0.07550);   // cycles per point
+constant float2 kLatticeV = float2( 0.15920, -0.16840);
+constant float2 kCycleX   = float2( 3.22160,  1.44440);   // points per cycle (the inverse)
+constant float2 kCycleY   = float2( 3.04570, -4.57230);
 
 // One soft round dot of a lattice cell: `c` is where it sits in the cell, `r` its radius in points.
 static float pgDot(float u, float v, float2 c, float r, float amp, float base) {
@@ -48,10 +48,10 @@ static float pgDot(float u, float v, float2 c, float r, float amp, float base) {
 static float3 pgDots(float2 P) {
     float u = dot(P, kLatticeU);
     float v = dot(P, kLatticeV);
-    float3 d = float3(pgDot(u, v, float2(0.603, 0.691), 1.090, 0.62, 0.86),
-                      pgDot(u, v, float2(0.049, 0.218), 1.046, 0.70, 0.86),
-                      pgDot(u, v, float2(0.540, 0.861), 1.177, 0.55, 0.88));
-    return d / float3(0.9650, 0.9693, 0.9885);
+    float3 d = float3(pgDot(u, v, float2(0.187, 0.832), 1.100, 0.62, 0.86),
+                      pgDot(u, v, float2(0.500, 0.500), 1.150, 0.70, 0.86),
+                      pgDot(u, v, float2(0.170, 0.147), 1.100, 0.55, 0.88));
+    return d / float3(0.9712, 0.9971, 0.9787);
 }
 
 // Signed distance to the shape in points (negative inside).
@@ -71,8 +71,10 @@ static float pgShape(float2 pts, float2 half_, int kind, float corner) {
 // `sweeps` holds 3 x 12 values: angle, 7 curve points, 2 widths, taper, amplitude.
 [[ stitchable ]] half4 pixelGlow(float2 position, half4 color,
                                   float2 size, float kind, float corner, float exponent,
-                                  float dotAmount,
+                                  float dotAmount, float light,
+                                  float tintR, float tintG, float tintB,
                                   device const float *sweeps, int count) {
+    const float3 tint = float3(tintR, tintG, tintB);
     const float inset = 1.16;                          // room for the soft edge
     float2 half_ = size * 0.5 / inset;
     float2 pts = position - size * 0.5;
@@ -112,9 +114,20 @@ static float pgShape(float2 pts, float2 half_, int kind, float corner) {
         keep *= 1.0 - amp * exp(-pow(abs(d) / width + 1e-4, float3(kGamma)));
     }
 
-    float3 rgb = mix(kBase, kPeak, pow(1.0 - keep, float3(kTone)));
-    rgb *= mix(float3(1.0), pgDots(position), float3(dotAmount));   // dots keep a fixed pitch in points
-    return half4(half3(saturate(rgb) * mask), half(mask));
+    float3 peak = (light > 0.5) ? kPeak : kPeak * tint;   // on dark the tint colours the light
+    float3 rgb = mix(kBase, peak, pow(1.0 - keep, float3(kTone)));
+    float dots = dotAmount * 1.3;   // a little extra weight keeps the red, green and blue dots visible
+    rgb *= mix(float3(1.0), pgDots(position), float3(dots));   // dots keep a fixed pitch in points
+    rgb = saturate(rgb);
+    if (light > 0.5) {                                 // light surfaces: the same light and colours, drawn as ink on white
+        float3 ink = saturate(rgb / 0.62);
+        float lum = (ink.r + ink.g + ink.b) / 3.0;
+        float3 hue = ink / max(max(ink.r, max(ink.g, ink.b)), 1e-3);   // the colour of this spot, at full strength
+        float mid = (hue.r + hue.g + hue.b) / 3.0;
+        hue = saturate(float3(mid) + 1.8 * (hue - mid));               // a little more colour, so it reads on white
+        rgb = saturate(float3(1.0) - 0.6 * lum * (float3(1.0) - hue * tint));   // 0.6 keeps it light
+    }
+    return half4(half3(rgb * mask), half(mask));
 }
 
 
