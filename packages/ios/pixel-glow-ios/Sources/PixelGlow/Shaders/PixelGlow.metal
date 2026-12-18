@@ -71,8 +71,10 @@ static float pgShape(float2 pts, float2 half_, int kind, float corner) {
 // `sweeps` holds 3 x 12 values: angle, 7 curve points, 2 widths, taper, amplitude.
 [[ stitchable ]] half4 pixelGlow(float2 position, half4 color,
                                   float2 size, float kind, float corner, float exponent,
-                                  float dotAmount,
+                                  float dotAmount, float light,
+                                  float tintR, float tintG, float tintB,
                                   device const float *sweeps, int count) {
+    const float3 tint = float3(tintR, tintG, tintB);
     const float inset = 1.16;                          // room for the soft edge
     float2 half_ = size * 0.5 / inset;
     float2 pts = position - size * 0.5;
@@ -112,9 +114,13 @@ static float pgShape(float2 pts, float2 half_, int kind, float corner) {
         keep *= 1.0 - amp * exp(-pow(abs(d) / width + 1e-4, float3(kGamma)));
     }
 
-    float3 rgb = mix(kBase, kPeak, pow(1.0 - keep, float3(kTone)));
-    rgb *= mix(float3(1.0), pgDots(position), float3(dotAmount));   // dots keep a fixed pitch in points
-    return half4(half3(saturate(rgb) * mask), half(mask));
+    float3 peak = (light > 0.5) ? kPeak : kPeak * tint;   // on dark the tint colours the light
+    float3 rgb = mix(kBase, peak, pow(1.0 - keep, float3(kTone)));
+    float dots = dotAmount * (light > 0.5 ? 1.4 : 1.0);   // the dots read a little softer on light, so give them more weight
+    rgb *= mix(float3(1.0), pgDots(position), float3(dots));   // dots keep a fixed pitch in points
+    rgb = saturate(rgb);
+    if (light > 0.5) { rgb = mix(float3(1.0), tint, saturate(rgb / 0.62)); }   // light surfaces: the tint, darker where the light is strongest
+    return half4(half3(rgb * mask), half(mask));
 }
 
 

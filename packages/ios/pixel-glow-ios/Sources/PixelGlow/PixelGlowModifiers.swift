@@ -27,8 +27,9 @@ public extension View {
     /// Puts the glow behind any content, cut to `shape`.
     func pixelGlowBackground(_ shape: PixelGlowShape = .tile,
                              speed: Double = 1,
-                             dotAmount: Double = 1) -> some View {
-        background { PixelGlow(shape: shape, speed: speed, dotAmount: dotAmount) }
+                             dotAmount: Double = 1,
+                             colors: PixelGlowColors = .default) -> some View {
+        background { PixelGlow(shape: shape, speed: speed, dotAmount: dotAmount, colors: colors) }
     }
 
     /// Sweeps the glow over this view while `isActive`, for example while something is generating.
@@ -40,8 +41,9 @@ public extension View {
     /// there is never a hard cut or an empty frame.
     func pixelGlowLoading(_ isActive: Bool,
                           shape: PixelGlowShape = .roundedRect(corner: 0.19),
-                          dotAmount: Double = 0.8) -> some View {
-        modifier(PixelGlowLoading(isActive: isActive, shape: shape, dotAmount: dotAmount))
+                          dotAmount: Double = 0.8,
+                          colors: PixelGlowColors = .default) -> some View {
+        modifier(PixelGlowLoading(isActive: isActive, shape: shape, dotAmount: dotAmount, colors: colors))
     }
 
     /// Develops content along the glow's diagonal: a coarse dot grid appears at a soft front,
@@ -80,7 +82,9 @@ private struct PixelGlowLoading: ViewModifier {
     let isActive: Bool
     let shape: PixelGlowShape
     let dotAmount: Double
+    let colors: PixelGlowColors
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var present = false      // the overlay exists
     @State private var shown = false        // fade-in
     @State private var handoff = 0.0        // 0 = full glow, 1 = used up by the content
@@ -90,7 +94,7 @@ private struct PixelGlowLoading: ViewModifier {
         content
             .overlay {
                 if present {
-                    PixelGlow(shape: shape, dotAmount: dotAmount)
+                    PixelGlow(shape: shape, dotAmount: dotAmount, colors: colors)
                         .mask {
                             GeometryReader { geo in
                                 Rectangle().fill(.white)
@@ -101,7 +105,7 @@ private struct PixelGlowLoading: ViewModifier {
                         }
                         .opacity(shown ? 1 : 0)
                         .animation(.easeInOut(duration: 0.45), value: shown)
-                        .blendMode(.plusLighter)
+                        .blendMode(colorScheme == .light ? .multiply : .plusLighter)
                         .allowsHitTesting(false)
                 }
             }

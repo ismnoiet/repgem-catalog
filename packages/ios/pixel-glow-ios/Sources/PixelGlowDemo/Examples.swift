@@ -20,6 +20,15 @@ import PixelGlow
 
 // MARK: - Examples
 
+/// Colours for the demo, so the same examples read well on a dark or a light page.
+private struct PixelGlowDemoTheme {
+    let dark: Bool
+    var page: Color { dark ? .black : .white }
+    var ink: Color { dark ? .white : Color(white: 0.1) }
+    var card: Color { Color(white: dark ? 0.1 : 0.95) }
+    var button: Color { Color(white: dark ? 0.16 : 0.9) }
+}
+
 /// Generating an image: old image blurs away, the sheen runs and fully fades,
 /// then the new image develops out of a soft colour blur.
 private struct PixelGlowGenerateExample: View {
@@ -27,6 +36,8 @@ private struct PixelGlowGenerateExample: View {
     @State private var revealed = false      // drives the blur / fade of the image
     @State private var sheen = false         // drives the sheen overlay
     @State private var busy = false
+    @Environment(\.colorScheme) private var scheme
+    private var t: PixelGlowDemoTheme { PixelGlowDemoTheme(dark: scheme == .dark) }
 
     private let palettes: [[Color]] = [
         [.orange, .pink, .purple], [.cyan, .blue, .indigo],
@@ -38,14 +49,14 @@ private struct PixelGlowGenerateExample: View {
         VStack(spacing: 28) {
             ZStack {
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
-                    .fill(Color(white: 0.1))
+                    .fill(t.card)
 
                 if image == nil && !busy {
                     VStack(spacing: 10) {
                         Image(systemName: "photo.badge.plus").font(.system(size: 38))
                         Text("Describe an image").font(.callout)
                     }
-                    .foregroundStyle(.white.opacity(0.45))
+                    .foregroundStyle(t.ink.opacity(0.45))
                 }
 
                 if let image {
@@ -65,7 +76,7 @@ private struct PixelGlowGenerateExample: View {
             PixelGlowActionButton(title: "Generate", busyTitle: "Generating…", busy: busy, action: generate)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+        .background(t.page)
     }
 
     private func generate() {
@@ -97,6 +108,8 @@ private struct PixelGlowRewriteExample: View {
     @State private var text = "Our new update is faster, simpler and packed with improvements to how you work every day."
     @State private var working = false
     @State private var sheen = false
+    @Environment(\.colorScheme) private var scheme
+    private var t: PixelGlowDemoTheme { PixelGlowDemoTheme(dark: scheme == .dark) }
 
     private let rewrites: [(label: String, text: String)] = [
         ("Shorter", "Faster and simpler, every day."),
@@ -108,10 +121,10 @@ private struct PixelGlowRewriteExample: View {
         VStack(spacing: 22) {
             Text(text)
                 .font(.title3)
-                .foregroundStyle(.white)
+                .foregroundStyle(t.ink)
                 .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
                 .padding(22)
-                .background(Color(white: 0.1), in: .rect(cornerRadius: 26, style: .continuous))
+                .background(t.card, in: .rect(cornerRadius: 26, style: .continuous))
                 .opacity(working ? 0.35 : 1)
                 .blur(radius: working ? 3 : 0)
                 .pixelGlowLoading(sheen, shape: .roundedRect(corner: 0.35))
@@ -121,10 +134,10 @@ private struct PixelGlowRewriteExample: View {
                 ForEach(rewrites, id: \.label) { item in
                     Button(item.label) { rewrite(item.text) }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(t.ink)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .background(Color(white: 0.16), in: .capsule)
+                        .background(t.button, in: .capsule)
                         .buttonStyle(.plain)
                         .disabled(working)
                 }
@@ -132,7 +145,7 @@ private struct PixelGlowRewriteExample: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+        .background(t.page)
     }
 
     private func rewrite(_ new: String) {
@@ -156,6 +169,8 @@ private struct PixelGlowActionButton: View {
     var busyTitle = "Working…"
     let busy: Bool
     let action: () -> Void
+    @Environment(\.colorScheme) private var scheme
+    private var t: PixelGlowDemoTheme { PixelGlowDemoTheme(dark: scheme == .dark) }
 
     var body: some View {
         Button(action: action) {
@@ -164,10 +179,10 @@ private struct PixelGlowActionButton: View {
                 Text(busyTitle).opacity(busy ? 1 : 0)
             }
             .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(.white.opacity(busy ? 0.5 : 1))
+            .foregroundStyle(t.ink.opacity(busy ? 0.5 : 1))
             .padding(.horizontal, 26)
             .padding(.vertical, 12)
-            .background(Color(white: busy ? 0.1 : 0.16), in: .capsule)
+            .background(busy ? t.card : t.button, in: .capsule)
             .animation(.easeInOut(duration: 0.4), value: busy)
         }
         .buttonStyle(.plain)
@@ -194,6 +209,8 @@ private struct PixelGlowScrubExample: View {
     @State private var playing = false   // starts paused, so the glow is still until you press Play
     @State private var time = 0.5
     @State private var copied = false
+    @Environment(\.colorScheme) private var scheme
+    private var t: PixelGlowDemoTheme { PixelGlowDemoTheme(dark: scheme == .dark) }
 
     private var shape: PixelGlowShape {
         switch kind {
@@ -229,8 +246,8 @@ private struct PixelGlowScrubExample: View {
         } else {
             ScrollView { content }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(.black)
-                .foregroundStyle(.white)
+                .background(t.page)
+                .foregroundStyle(t.ink)
         }
     }
 
@@ -245,10 +262,10 @@ private struct PixelGlowScrubExample: View {
                         Image(systemName: playing ? "pause.fill" : "play.fill").font(.system(size: 13))
                         Text(playing ? "Pause" : "Play").font(.system(size: 15, weight: .semibold))
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(t.ink)
                     .padding(.horizontal, 26)
                     .padding(.vertical, 12)
-                    .background(Color(white: 0.16), in: .capsule)
+                    .background(t.button, in: .capsule)
                 }
                 .buttonStyle(.plain)
 
@@ -270,10 +287,10 @@ private struct PixelGlowScrubExample: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(code)
                         .font(.system(size: 12, design: .monospaced))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(t.ink.opacity(0.85))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(14)
-                        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                        .background(t.ink.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                     Button(copied ? "Copied" : "Copy code") {
                         #if canImport(UIKit)
                         UIPasteboard.general.string = code
@@ -282,21 +299,21 @@ private struct PixelGlowScrubExample: View {
                         Task { try? await Task.sleep(for: .seconds(1.2)); copied = false }
                     }
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(t.ink)
                 }
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 32)
-            .foregroundStyle(.white)
+            .foregroundStyle(t.ink)
     }
 
     private func control(_ title: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ format: String) -> some View {
         HStack(spacing: 12) {
             Text(title).font(.system(size: 14)).frame(width: 64, alignment: .leading)
-            Slider(value: value, in: range).tint(.white)
+            Slider(value: value, in: range).tint(t.ink)
             Text(String(format: format, value.wrappedValue))
                 .font(.system(size: 13, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(t.ink.opacity(0.6))
                 .frame(width: 56, alignment: .trailing)
         }
     }
@@ -304,16 +321,20 @@ private struct PixelGlowScrubExample: View {
 
 /// The classic look: a softly rounded tile.
 private struct PixelGlowClassicExample: View {
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         PixelGlow(shape: .tile)
             .frame(width: 292, height: 292)
             .frame(maxWidth: .infinity)
-            .background(.black)
+            .background(PixelGlowDemoTheme(dark: scheme == .dark).page)
     }
 }
 
 /// The first screen: the three everyday examples, then the playground, on one scrolling page.
 private struct PixelGlowShowcase: View {
+    @Environment(\.colorScheme) private var scheme
+    private var t: PixelGlowDemoTheme { PixelGlowDemoTheme(dark: scheme == .dark) }
+
     var body: some View {
         VStack(spacing: 0) {
             section("Classic", first: true) { PixelGlowClassicExample() }
@@ -325,7 +346,7 @@ private struct PixelGlowShowcase: View {
             }
         }
         .padding(.bottom, 32)
-        .background(.black)
+        .background(t.page)
     }
 
     private func section<Content: View>(_ title: String, first: Bool = false,
@@ -339,11 +360,11 @@ private struct PixelGlowShowcase: View {
     private func header(_ title: String, first: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             if !first {
-                Rectangle().fill(.white.opacity(0.08)).frame(height: 1)
+                Rectangle().fill(t.ink.opacity(0.08)).frame(height: 1)
             }
             Text(title)
                 .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.45))
+                .foregroundStyle(t.ink.opacity(0.45))
                 .padding(.horizontal, DemoLayout.side)
                 .padding(.top, first ? 4 : 18)
                 .padding(.bottom, 4)
@@ -365,11 +386,12 @@ public struct PixelGlowExamples: View {
     public var body: some View {
         DemoScreen(title: "Pixel Glow",
                    dark: dark,
-                   background: .black,
+                   background: dark ? .black : .white,
                    scrolls: true,
                    onBack: { onBack?() }) {
             PixelGlowShowcase()
         }
+        .environment(\.colorScheme, dark ? .dark : .light)
     }
 }
 

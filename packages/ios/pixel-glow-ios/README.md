@@ -19,6 +19,7 @@ A soft light that sweeps across any SwiftUI shape over a fine dot grid. Use it f
 - 🧩 **Three drop-in modifiers**: `pixelGlowBackground`, `pixelGlowLoading` and `pixelGlowReveal`
 - 🪄 **A seamless hand-off**: the result develops along the glow's own diagonal and the light is used up behind it, so there is no empty frame and no hard cut
 - 🎛️ **Speed, dot amount and a frozen moment** as parameters
+- ☀️ **Light and dark**: follows the system theme, and the glow becomes a soft blue sheen on light surfaces
 
 * * *
 
@@ -78,6 +79,7 @@ card.pixelGlowLoading(isGenerating, shape: .roundedRect(corner: 0.19))
 | `shape` | `PixelGlowShape` | `.tile` | The outline to fill, see Shapes below |
 | `speed` | `Double` | `1` | Playback speed. 1 is one loop in about 5 seconds |
 | `dotAmount` | `Double` | `1` | 0 is smooth light, 1 is the full dot grid |
+| `colors` | `PixelGlowColors` | `.default` | Glow colour on dark and on light surfaces: `.init(dark: .cyan, light: .indigo)` or `.tint(.purple)`. The default is neutral on dark and a soft blue on light |
 | `frozenTime` | `Double?` | `nil` | `PixelGlow` view only. Shows one still moment of the loop, in seconds |
 
 The shape fills the frame you give it. The soft edge of the glow spills a little past it.
@@ -160,6 +162,8 @@ Open `Package.swift` in Xcode, choose the `PixelGlowDemo` scheme and use the pre
 | Rewrite text | A card shimmers while its text changes |
 | Generate image | The glow runs, then the new image develops through it |
 | Playground | Shape, size, dots, speed and time controls, with code you can copy |
+
+`PixelGlowExamplesLight()` opens the same demo in light mode.
 
 Source: [`Sources/PixelGlowDemo/Examples.swift`](./Sources/PixelGlowDemo/Examples.swift)
 
