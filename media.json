@@ -50,5 +50,9 @@
   "pixel-glow-ios": [
     "demo.mp4",
     "poster.jpg"
+  ],
+  "pixel-glow-android": [
+    "demo.mp4",
+    "poster.jpg"
   ]
 }

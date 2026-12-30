@@ -1,0 +1,115 @@
+{
+  "id": "015",
+  "slug": "pixel-glow-android",
+  "version": "1.0.0",
+  "title": "Pixel Glow",
+  "kind": "loader",
+  "desc": "A soft sweeping light over a dot grid for any Jetpack Compose shape, with a seamless hand-off to the result.",
+  "long": "A soft light that sweeps across a card, a button, a circle or your own shape, over a fine dot grid. Use it while something is loading or an assistant is thinking, then let the result appear through it: the new content develops along the glow's own diagonal and the light is used up behind it, so there is never an empty frame or a hard cut. Three drop-in modifiers cover the background glow, the loading state and the reveal. It follows light and dark mode, takes your own colour, holds still when animations are off or Battery Saver is on, and stays out of the way of TalkBack. It is one small AGSL shader, so it needs no images and an idle view costs nothing.",
+  "repo": "https://github.com/ismnoiet/repgem-catalog/tree/main/packages/android/pixel-glow-android",
+  "artifact": "pixelglow",
+  "params": [
+    [
+      "shape",
+      "The outline to fill: Tile, RoundedRect(corner), Circle, Capsule, Squircle or Custom(yourShape)."
+    ],
+    [
+      "speed",
+      "Playback speed. 1 is one loop in about 5 seconds."
+    ],
+    [
+      "dotAmount",
+      "0 is smooth light, 1 is the full dot grid."
+    ],
+    [
+      "colors",
+      "The glow colour on dark and on light surfaces: PixelGlowColors(dark, light) or PixelGlowColors.tint(color). The default is white on dark and a light neutral sheen with blue, green and red edges on light."
+    ],
+    [
+      "playback",
+      "Automatic (the default) holds a calm still frame when animations are off or Battery Saver is on. Always and Still force it either way."
+    ],
+    [
+      "frozenTime",
+      "Shows one still moment of the loop, in seconds."
+    ],
+    [
+      "pixelGlowLoading(isActive, shape, dotAmount, loadingLabel)",
+      "Sweeps the glow over a view while true. When it turns false the glow hands off to the content along the reveal's front. TalkBack skips the glow and reads loadingLabel (default \"Loading\") while it is active."
+    ],
+    [
+      "pixelGlowReveal(revealed, maxBlur)",
+      "Develops content when true: a coarse dot grid that sharpens into the real pixels. maxBlur sets how coarse it starts."
+    ],
+    [
+      "isPixelGlowSupported",
+      "True on Android 13 (API 33) and newer. On older versions the glow draws nothing and your layout is unaffected."
+    ]
+  ],
+  "steps": [
+    [
+      "settings.gradle.kts",
+      "dependencyResolutionManagement { repositories { maven(\"https://jitpack.io\") } }"
+    ],
+    [
+      "app/build.gradle.kts",
+      "dependencies { implementation(\"com.github.ismnoiet.pixel-glow-android:pixelglow:1.0.0\") }"
+    ]
+  ],
+  "meta": [
+    [
+      "Version",
+      "1.0.0"
+    ],
+    [
+      "Min SDK",
+      "Android 7.0 (API 24), glow drawn on Android 13 (API 33) and newer"
+    ],
+    [
+      "Compose",
+      "BOM 2024.02.00"
+    ],
+    [
+      "License",
+      "MIT"
+    ]
+  ],
+  "sources": [
+    {
+      "tab": "Quick start",
+      "file": "examples/QuickStart.kt"
+    },
+    {
+      "tab": "Loading and reveal",
+      "file": "examples/LoadingReveal.kt"
+    },
+    {
+      "tab": "Shapes",
+      "file": "examples/Shapes.kt"
+    }
+  ],
+  "tags": {
+    "gesture": [
+      "Tap"
+    ],
+    "pattern": [
+      "Assistant"
+    ],
+    "effect": [
+      "Shader",
+      "Fade"
+    ],
+    "element": [
+      "Card",
+      "Button",
+      "Message"
+    ]
+  },
+  "fill": true,
+  "inspiration": [
+    {
+      "title": "@GeminiApp neon",
+      "url": "https://x.com/GeminiApp"
+    }
+  ]
+}
