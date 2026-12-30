@@ -26,7 +26,7 @@ Drop-in libraries. Click a platform to open that version: what it does, how to i
 
 | Item | What it is | Open |
 |:--|:--|:--|
-| **Pixel Glow** | A soft sweeping light over a dot grid for any SwiftUI shape, with a seamless hand-off to the result. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/pixel-glow-ios) |
+| **Pixel Glow** | A soft sweeping light over a dot grid for any SwiftUI shape, with a seamless hand-off to the result. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/pixel-glow-ios) [![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=000000&labelColor=3DDC84)](packages/android/pixel-glow-android) |
 | **Firework Flourish** | Fireworks for any SwiftUI view, continuous or one-shot, with built-in styles and palettes. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/firework-flourish-ios) [![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=000000&labelColor=3DDC84)](packages/android/firework-flourish-android) |
 | **Cosmic Orb** | A living orb: a galaxy turning inside a glass sphere, that reacts to a voice level and to product states. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/cosmic-orb-ios) |
 | **Drop Banner** | A fluid banner that slides down from the top of the screen, pushing your screen down or floating over it as a card. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](packages/ios/drop-banner-ios) |
@@ -46,7 +46,7 @@ Recipes with full source. Click a platform to open it.
 | **Edge-Swipe Navigation** | Drag from the screen edge to go back or forward, with a peeling screen. | [![iOS](https://img.shields.io/badge/iOS-3A3F47?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=3A3F47)](interactions/ios/predictive-nav) |
 <!-- items:end -->
 
-> **<!-- count -->11<!-- /count --> items** across <!-- versions -->14<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
+> **<!-- count -->11<!-- /count --> items** across <!-- versions -->15<!-- /versions --> platform versions so far, and the list grows with every release. ⭐ Star this catalog repo to follow new ones.
 
 ## 💡 Why Repgem
 
